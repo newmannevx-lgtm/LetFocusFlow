@@ -5,11 +5,9 @@ services:
     plan: free
     autoDeploy: true
     healthCheckPath: /api/app-version
-    buildCommand: npm ci && npm run build
-    startCommand: npm run start
+    buildCommand: npm ci --include=dev && npx vite build && npx esbuild server/index.ts --platform=node --bundle --format=cjs --outfile=dist/index.cjs
+    startCommand: node dist/index.cjs
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: SESSION_SECRET
         generateValue: true
       - key: GOOGLE_CLIENT_ID
